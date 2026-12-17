@@ -1,13 +1,8 @@
-#include "box2d.h"
+#include "box2d/box2d.h"
 #include "game_api.h"
 
-typedef struct umVec2 {
-    float x;
-    float y;
-} umVec2;
-
-typedef struct b2dWorldDef {
-    umVec2 gravity;
+typedef struct Ub2WorldDef {
+    b2Vec2 gravity;
     float restitutionThreshold;
     int restitutionIterations;
     bool enableRestitutionPropagation;
@@ -18,9 +13,56 @@ typedef struct b2dWorldDef {
     float maximumLinearSpeed;
     bool enableSleep;
     bool enableContinuous;
-} b2dWorldDef;
+} Ub2WorldDef;
 
-void b2dDefaultWorldDef(UmkaStackSlot *params, UmkaStackSlot *result) {
-    b2WorldDef b2Def = b2DefaultWorldDef();
-    b2dWorldDef
+typedef struct Ub2BodyDef {
+    b2BodyType type;
+    b2Pos position;
+    b2Rot rotation;
+    b2Vec2 linearVelocity;
+    float angularVelocity;
+    float lienarDamping;
+    float angularDamping;
+    float gravityScale;
+    float sleepThreshold;
+    float safetyFactor;
+    b2MotionLocks motionLocks;
+    bool enableSleep;
+    bool isAwake;
+    bool isBullet;
+    bool isEnabled;
+    bool allowFastRotation;
+    bool enableContactRecycling;
+} Ub2BodyDef;
+
+b2WorldDef ub2ToWorldDef(Ub2WorldDef umkaWorldDef) {
+    b2WorldDef worldDef = b2DefaultWorldDef();
+    worldDef.gravity = umkaWorldDef.gravity;
+    worldDef.restitutionThreshold = umkaWorldDef.restitutionThreshold;
+    worldDef.restitutionIterations = umkaWorldDef.restitutionIterations;
+    worldDef.enableRestitutionPropagation = umkaWorldDef.enableRestitutionPropagation;
+    worldDef.hitEventThreshold = umkaWorldDef.hitEventThreshold;
+    worldDef.contactHertz = umkaWorldDef.contactHertz;
+    worldDef.contactDampingRatio = umkaWorldDef.contactDampingRatio;
+    worldDef.contactSpeed = umkaWorldDef.contactSpeed;
+    worldDef.maximumLinearSpeed = umkaWorldDef.maximumLinearSpeed;
+    worldDef.enableSleep = umkaWorldDef.enableSleep;
+    worldDef.enableContinuous = umkaWorldDef.enableContinuous;
+    return worldDef;
+}
+
+Ub2WorldDef ub2FromWorldDef(b2WorldDef worldDef) {
+    return (Ub2WorldDef){
+        .gravity = worldDef.gravity,
+        .restitutionThreshold = worldDef.restitutionThreshold,
+        .restitutionIterations = worldDef.restitutionIterations,
+        .enableRestitutionPropagation = worldDef.enableRestitutionPropagation,
+        .hitEventThreshold = worldDef.hitEventThreshold,
+        .contactHertz = worldDef.contactHertz,
+        .contactDampingRatio = worldDef.contactDampingRatio,
+        .contactSpeed = worldDef.contactSpeed,
+        .maximumLinearSpeed = worldDef.maximumLinearSpeed,
+        .enableSleep = worldDef.enableSleep,
+        .enableContinuous = worldDef.enableContinuous,
+    };
 }

@@ -1,4 +1,5 @@
 #include "game_api.h"
+#include "b2d.c"
 #include "core.c"
 #include "gfx.c"
 #include "input.c"
